@@ -1,8 +1,7 @@
 /**
  * Stockage en memoire des depenses et du budget mensuel.
  *
- * Volontairement simple (pas de base de donnees) : suffisant pour le perimetre
- * du projet et facilement reinitialisable entre deux tests (methode reset).
+ * Volontairement simple (pas de base de donnees)
  */
 export function createExpenseRepo() {
   let expenses = [];

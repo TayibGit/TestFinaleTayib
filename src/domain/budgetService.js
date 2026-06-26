@@ -2,19 +2,8 @@ import { BudgetError } from "./errors.js";
 
 /**
  * Categories de depenses autorisees.
- * Toute depense hors de cette liste est refusee (regle metier 2).
  */
 export const ALLOWED_CATEGORIES = ["food", "transport", "leisure", "bills"];
-
-/**
- * Logique metier pure du gestionnaire de budget.
- *
- * Aucune dependance a Express ou au stockage : ce service est testable
- * isolement et ne connait que des objets simples.
- *
- * Une depense valide a la forme :
- *   { amount: number > 0, category: string in ALLOWED_CATEGORIES, date: "YYYY-MM-DD" }
- */
 
 /**
  * Valide et normalise une depense.
@@ -44,7 +33,7 @@ export function validateExpense(expense, options = {}) {
   // Regle 2 : categorie valide.
   if (!ALLOWED_CATEGORIES.includes(category)) {
     throw new BudgetError(
-      `Categorie invalide. Valeurs autorisees : ${ALLOWED_CATEGORIES.join(", ")}`
+      `Categorie invalide. Valeurs autorisees : ${ALLOWED_CATEGORIES.join(", ")}`,
     );
   }
 
@@ -95,7 +84,9 @@ export function totalByCategory(expenses) {
  */
 export function isOverBudget(expenses, monthlyBudget) {
   if (typeof monthlyBudget !== "number" || monthlyBudget < 0) {
-    throw new BudgetError("Le budget mensuel doit etre un nombre positif ou nul");
+    throw new BudgetError(
+      "Le budget mensuel doit etre un nombre positif ou nul",
+    );
   }
   return totalExpenses(expenses) > monthlyBudget;
 }
