@@ -1,0 +1,40 @@
+# Preuves d'execution des tests
+Genere le: 2026-06-26 15:30
+
+## Tests unitaires + integration + couverture (npm run coverage)
+```
+ RUN  v2.1.9 /Users/tayibbouzekri/Repo/B3_DEV/Test-Finale-Tayib-Bouzekri
+      Coverage enabled with v8
+
+ ✓ tests/unit/budgetService.test.js (17 tests) 3ms
+ ✓ tests/integration/api.test.js (6 tests) 23ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  15:30:37
+   Duration  274ms (transform 19ms, setup 0ms, collect 62ms, tests 27ms, environment 0ms, prepare 91ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   94.44 |     92.3 |   92.85 |   94.44 |                   
+ src               |   91.66 |     87.5 |     100 |   91.66 |                   
+  app.js           |   91.66 |     87.5 |     100 |   91.66 | 25,38-39,73-74    
+ src/domain        |   96.77 |     92.3 |     100 |   96.77 |                   
+  budgetService.js |   96.49 |       92 |     100 |   96.49 | 31-32,38-39       
+  errors.js        |     100 |      100 |     100 |     100 |                   
+ src/repository    |   90.62 |      100 |   83.33 |   90.62 |                   
+  expenseRepo.js   |   90.62 |      100 |   83.33 |   90.62 | 28-30             
+-------------------|---------|----------|---------|---------|-------------------
+```
+
+## Tests E2E (npm run e2e)
+```
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/budget.spec.js:15:1 › ajouter une depense met a jour la liste et le budget restant (231ms)
+  ✓  2 [chromium] › tests/e2e/budget.spec.js:49:1 › une depense invalide affiche un message d'erreur et n'est pas ajoutee (120ms)
+
+  2 passed (1.4s)
+```

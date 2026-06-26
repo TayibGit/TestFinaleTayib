@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestionnaire de budget</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Gestionnaire de budget</h1>
+
+      <section class="card">
+        <h2>Budget mensuel</h2>
+        <form id="budget-form" data-testid="budget-form">
+          <label>
+            Seuil mensuel (EUR)
+            <input
+              type="number"
+              id="monthly-budget"
+              data-testid="monthly-budget-input"
+              min="0"
+              step="0.01"
+              value="1000"
+            />
+          </label>
+          <button type="submit" data-testid="save-budget-btn">Definir</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Ajouter une depense</h2>
+        <form id="expense-form" data-testid="expense-form">
+          <label>
+            Montant (EUR)
+            <input
+              type="number"
+              id="amount"
+              data-testid="amount-input"
+              step="0.01"
+              required
+            />
+          </label>
+          <label>
+            Categorie
+            <select id="category" data-testid="category-select" required></select>
+          </label>
+          <label>
+            Date
+            <input type="date" id="date" data-testid="date-input" required />
+          </label>
+          <button type="submit" data-testid="add-expense-btn">Ajouter</button>
+        </form>
+        <p class="error" id="form-error" data-testid="form-error" role="alert"></p>
+      </section>
+
+      <section class="card">
+        <h2>Resume</h2>
+        <p>Total depense : <strong data-testid="total">0</strong> EUR</p>
+        <p>Budget restant : <strong data-testid="remaining">0</strong> EUR</p>
+        <p
+          class="alert hidden"
+          id="over-budget-alert"
+          data-testid="over-budget-alert"
+          role="alert"
+        >
+          Budget depasse !
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Depenses</h2>
+        <ul id="expense-list" data-testid="expense-list"></ul>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
