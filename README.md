@@ -1,5 +1,7 @@
 # Gestionnaire de budget
 
+[![CI](https://github.com/TayibGit/TestFinaleTayib/actions/workflows/ci.yml/badge.svg)](https://github.com/TayibGit/TestFinaleTayib/actions/workflows/ci.yml)
+
 Mini-projet QA (qualite logicielle & tests) developpe en TDD avec une strategie de tests complete : tests unitaires, tests d'integration, test E2E et pipeline CI/CD.
 
 Theme : suivi de depenses avec budget mensuel et alerte de depassement.
